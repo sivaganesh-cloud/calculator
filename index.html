@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Interactive Aquarium Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="water-bg"></div>
+
+    <div id="ambient-bubble-container"></div>
+    <div id="fish-container"></div>
+    <div id="click-bubble-container"></div>
+
+    <div class="calculator">
+        <div class="display">
+            <div id="previous-operand"></div>
+            <div id="current-operand">0</div>
+        </div>
+        <button class="span-two control bubble-btn" onclick="clearDisplay()">AC</button>
+        <button class="control bubble-btn" onclick="deleteNumber()">DEL</button>
+        <button class="operator bubble-btn" onclick="appendOperator('/')">÷</button>
+        <button class="bubble-btn" onclick="appendNumber('7')">7</button>
+        <button class="bubble-btn" onclick="appendNumber('8')">8</button>
+        <button class="bubble-btn" onclick="appendNumber('9')">9</button>
+        <button class="operator bubble-btn" onclick="appendOperator('*')">×</button>
+        <button class="bubble-btn" onclick="appendNumber('4')">4</button>
+        <button class="bubble-btn" onclick="appendNumber('5')">5</button>
+        <button class="bubble-btn" onclick="appendNumber('6')">6</button>
+        <button class="operator bubble-btn" onclick="appendOperator('+')">+</button>
+        <button class="bubble-btn" onclick="appendNumber('1')">1</button>
+        <button class="bubble-btn" onclick="appendNumber('2')">2</button>
+        <button class="bubble-btn" onclick="appendNumber('3')">3</button>
+        <button class="operator bubble-btn" onclick="appendOperator('-')">-</button>
+        <button class="bubble-btn" onclick="appendNumber('.')">.</button>
+        <button class="bubble-btn" onclick="appendNumber('0')">0</button>
+        <button class="span-two equals bubble-btn" onclick="calculate()">=</button>
+    </div>
+
+    <audio id="pop-sound" src="https://cdn.pixabay.com/audio/2022/03/19/audio_13331b6e6b.mp3" preload="auto"></audio>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,121 @@
+:root {
+    --water-deep: #003973;
+    --water-shallow: #111111; /* Dark gradient for premium look */
+    --bubble-color: rgba(255, 255, 255, 0.3);
+    --bubble-border: rgba(255, 255, 255, 0.5);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+    cursor: crosshair;
+}
+
+/* Water Background */
+.water-bg {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(to top, var(--water-deep), var(--water-shallow));
+    z-index: -3;
+}
+
+/* Base Bubble Style (used by JS) */
+.bubble {
+    position: absolute;
+    background-color: var(--bubble-color);
+    border: 1px solid var(--bubble-border);
+    border-radius: 50%;
+    pointer-events: auto; /* Allow clicking! */
+    cursor: pointer;
+    box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.2);
+    transition: transform 0.1s ease; /* Smooth scaling */
+}
+
+/* Ambient (Auto-Rising) Bubbles */
+.ambient-bubble {
+    z-index: -2;
+}
+
+/* Click-Generated Bubbles */
+.click-bubble {
+    z-index: 10;
+    background-color: rgba(255, 255, 255, 0.7);
+    border: 2px solid #fff;
+}
+
+/* Burst Animation Class (Applied by JS on click) */
+.burst {
+    animation: burstPop 0.3s ease-out forwards;
+}
+
+@keyframes burstPop {
+    0% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.5); opacity: 0.8; border-width: 4px; }
+    100% { transform: scale(2); opacity: 0; border-width: 1px; }
+}
+
+/* Fish Style (JS handled movement) */
+.fish {
+    position: absolute;
+    font-size: 3rem;
+    user-select: none;
+    cursor: pointer;
+    z-index: -1;
+    transition: transform 0.2s linear, font-size 0.2s ease; /* Smooth turning and speed-up visual */
+}
+
+.fish:hover {
+    font-size: 3.5rem; /* Slight swell on hover */
+}
+
+/* Calculator Style (Slightly more compact) */
+.calculator {
+    display: grid;
+    grid-template-columns: repeat(4, 65px);
+    grid-template-rows: minmax(90px, auto) repeat(5, 65px);
+    gap: 12px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(10px);
+    border-radius: 25px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.display {
+    grid-column: 1 / -1;
+    background: rgba(0, 0, 0, 0.3);
+    display: flex; flex-direction: column; align-items: flex-end; justify-content: center;
+    padding: 10px; border-radius: 15px; margin-bottom: 10px;
+}
+
+#current-operand { color: white; font-size: 2.2rem; }
+#previous-operand { color: rgba(255, 255, 255, 0.5); font-size: 0.9rem; }
+
+/* Bubble Buttons (Calculator) */
+.bubble-btn {
+    cursor: pointer;
+    border: 2px solid var(--bubble-border);
+    background-color: var(--bubble-color);
+    color: white; font-size: 1.2rem; font-weight: bold;
+    border-radius: 40% 60% 50% 50% / 50% 50% 40% 60%;
+    transition: all 0.3s ease;
+}
+
+.bubble-btn:hover {
+    transform: scale(1.1) translateY(-3px);
+    background-color: rgba(255, 255, 255, 0.5);
+}
+
+.bubble-btn:active { transform: scale(0.95) translateY(0); }
+
+.operator { background-color: rgba(0, 150, 255, 0.2); }
+.equals { background-color: rgba(0, 255, 150, 0.2); }
+.control { background-color: rgba(255, 100, 100, 0.2); }
+.span-two { grid-column: span 2; border-radius: 25px; }
